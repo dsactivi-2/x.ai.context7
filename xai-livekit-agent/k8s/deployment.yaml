@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: xai-livekit-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: xai-livekit-agent
+  template:
+    metadata:
+      labels:
+        app: xai-livekit-agent
+    spec:
+      containers:
+        - name: xai-livekit-agent
+          image: xai-livekit-agent:latest
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: xai-livekit-agent-config
+            - secretRef:
+                name: xai-livekit-agent-secrets
+          ports:
+            - name: metrics
+              containerPort: 8000
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          emptyDir: {}
+

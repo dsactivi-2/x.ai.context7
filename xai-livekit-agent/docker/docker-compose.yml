@@ -1,0 +1,14 @@
+services:
+  xai-livekit-agent:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file:
+      - ../.env.production
+    volumes:
+      - agent_data:/data
+    ports:
+      - "8000:8000"
+volumes:
+  agent_data:
+
