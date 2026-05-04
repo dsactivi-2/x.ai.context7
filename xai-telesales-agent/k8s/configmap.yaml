@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: xai-agent-config
+  namespace: production
+data:
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "INFO"
+  PROMETHEUS_ENABLED: "true"
+  PROMETHEUS_PORT: "8000"
+  XAI_MODEL: "grok-voice-think-fast-1.0"
+  XAI_VOICE: "ara"
+  XAI_MAX_RETRIES: "3"
+  XAI_TIMEOUT: "30"
+  DB_POOL_SIZE: "20"
+  DB_MAX_OVERFLOW: "30"
+
